@@ -10,20 +10,20 @@ from torchvision import datasets, transforms
 from PIL import Image
 
 # Instantiate your uncompressed model
-model = ov.Core().read_model(Path("weightswconn") / "wide_resnet50_2_layer2_layer3_16_16"/"weights"/"openvino"/ "model.xml")
+model = ov.Core().read_model(Path("weightscoolant1") / "wide_resnet50_2_layer2_layer3_16_16"/"weights"/"openvino"/ "model.xml")
 
 # Provide validation part of the dataset to collect statistics needed for the compression algorithm
 print("validating dataset")
 
 #convert images to same size of model
-'''val_path = (Path("dataset") /"calibration" / "wconn" / "good")
+'''val_path = (Path("dataset") /"calibration" / "cool1" / "good")
 for file in os.listdir(val_path):
     image_paths=os.path.join(val_path, file)
     image = Image.open(image_paths)
     im_res = image.resize((256, 256))
-    im_res.save(Path("dataset") /"calibration" / "wconn"/"good" / f"{file}")'''
+    im_res.save(Path("dataset") /"calibration" / "cool1"/"good" / f"{file}")'''
 
-val_dataset = datasets.ImageFolder((Path("dataset") /"calibration" / "wconn"), transform=transforms.Compose([transforms.ToTensor()]))
+val_dataset = datasets.ImageFolder((Path("dataset") /"calibration" / "cool1"), transform=transforms.Compose([transforms.ToTensor()]))
 dataset_loader = torch.utils.data.DataLoader(val_dataset, batch_size=1)
 
 # Step 1: Initialize transformation function

@@ -12,10 +12,10 @@ from pathlib import Path
 
 def model_training(backbone, layers, train_batch_size, eval_batch_size):
     datamodule = Folder(
-        name="WConn",
-        root=Path.cwd()/"WConn",
-        normal_dir= r"D:/proyect/AnomalyScrews/backend/training/WConn/train/good",
-        abnormal_dir=r"D:/proyect/AnomalyScrews/backend/training/WConn/train/defect",
+        name="MCURTV1",
+        root=Path.cwd()/"MCU1",
+        normal_dir= r"D:/proyect/AnomalyScrews/backend/training/MCU1.1/train/good",
+        abnormal_dir=r"D:/proyect/AnomalyScrews/backend/training/MCU1.1/train/defect",
         normal_split_ratio=0.2,
         #image_size=(256,256),
         train_batch_size=train_batch_size,
@@ -35,7 +35,7 @@ def model_training(backbone, layers, train_batch_size, eval_batch_size):
         backbone=backbone,
         layers=layers,
     )
-    mlf_logger = MLFlowLogger(experiment_name="wconn_padim", tracking_uri="sqlite:///mlflow.db")
+    mlf_logger = MLFlowLogger(experiment_name="mcu1_padim", tracking_uri="sqlite:///mlflow.db")
     mlflow.pytorch.autolog()
     
     print(torch.cuda.is_available())
@@ -50,7 +50,7 @@ def model_training(backbone, layers, train_batch_size, eval_batch_size):
     engine.validate(model=model, datamodule=datamodule)
     
 ##############model registry enable only to version models######################
-    mlflow.pytorch.log_model(pytorch_model=model, name="wconn_cool2")
+    mlflow.pytorch.log_model(pytorch_model=model, name="mcu1_padim")
 ##################################################################################
     print("Testing model")
     test_results=engine.test(model=model, datamodule=datamodule)
@@ -67,7 +67,7 @@ def model_training(backbone, layers, train_batch_size, eval_batch_size):
         export_type=ExportType.OPENVINO,
         #export_root=str(Path.cwd()),
         export_root=f"weights/{backbone}_{layers_name}_{train_batch_size}_{eval_batch_size}",
-        input_size=(256, 256) ##########REMEMBER TO TAKE CARE OF THE INPUT SIZE #############
+        input_size=(128, 128) ##########REMEMBER TO TAKE CARE OF THE INPUT SIZE ############# 256 
         )
     print("Model exported correctly")
 
@@ -85,7 +85,7 @@ layers_opt = [
 ]
 
 batch_sizes = [ 
-    16
+    2
 ]
 
 if __name__ == "__main__":
